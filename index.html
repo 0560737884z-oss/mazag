@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مزاج - Mazag</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#fdf2f8;padding-bottom:80px}
+.topbar{display:flex;justify-content:space-between;padding:12px;background:#fff}
+.tabs{display:flex;background:#fff;margin:10px;border:2px solid #f9a8d4;border-radius:30px;padding:5px}
+.tabs button{flex:1;border:none;background:none;padding:12px;border-radius:25px;font-weight:bold}
+.card{background:#fff;margin:12px;border-radius:20px}
+.card-top{display:flex;gap:10px;padding:12px;align-items:center}
+.card-top img{width:60px;height:60px;border-radius:15px}
+.badge{background:#fce7f3;color:#db2777;padding:3px 10px;border-radius:20px;font-size:12px}
+.btn{width:90%;margin:10px auto;display:block;background:linear-gradient(90deg,#ec4899,#8b5cf6);color:#fff;border:none;padding:14px;border-radius:30px;font-weight:bold}
+.page{display:none}.page.active{display:block}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #eee}
+.nav button{border:none;background:none;font-weight:bold;color:#888}
+.avatar{width:110px;height:110px;border-radius:50%;background:#fff;border:4px solid #f9a8d4;margin:auto;display:flex;align-items:center;justify-content:center;font-size:55px;font-weight:bold}
+</style>
+</head>
+<body>
+<div id="rooms" class="page active">
+<div class="topbar"><b>مزاج 👑</b><span>مهامك 0/5 | نجم الاسبوع: سارة</span></div>
+<div class="tabs"><button onclick="showPage('rooms')">الدردشة</button><button onclick="showPage('parties')">الحفلات</button><button>لايف</button></div>
+<div class="card"><div class="card-top"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=200"><div><b>سهرة مزاج</b><br><span class="badge">ID 200001</span></div></div></div>
+<div class="card"><div class="card-top"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=200"><div><b>روقان وقهوة</b><br><span class="badge">ID 200002</span></div></div></div>
+<div class="card"><div class="card-top"><img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=200"><div><b>اغاني مزاج</b><br><span class="badge">ID 200003</span></div></div></div>
+<button class="btn" onclick="showPage('parties')">روح للحفلات</button>
+</div>
+div class="card"><div class="card-top"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=200"><div><b>فضفضة</b><br><span class="badge">ID 200004</span></div></div></div>
+</div>
+
+<div id="parties" class="page">
+<div class="topbar"><b>الحفلات 🎉</b></div>
+<div class="tabs"><button onclick="showPage('rooms')">الدردشة</button><button onclick="showPage('parties')">الحفلات</button><button>لايف</button></div>
+<div class="card" style="background:linear-gradient(90deg,#4c1d95,#ec4899);color:#fff"><div class="card-top"><div><h3 style="margin:0">الغرفة الادارية - مزاج</h3><span class="badge">ID 200001</span><p>صوتية - ادخل وابدأ الكلام</p></div></div></div>
+<h3 style="padding:0 15px">حفلات الاعضاء</h3>
+<p style="padding:0 15px;color:#888">مفيش حد في الحفلات دلوقتي - ادخل وابدأ الكلام</p>
+<div class="card"><div class="card-top"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200"><div><b>سارة 🎤</b><br><span class="badge">حفلة سارة • ID 200011</span></div></div></div>
+<div class="card"><div class="card-top"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200"><div><b>نواف 🎤</b><br><span class="badge">حفلة نواف • ID 200012</span></div></div></div>
+<button class="btn" onclick="showPage('profile')">روح لصفحتي</button>
+</div>
+
+<div id="profile" class="page">
+<div style="text-align:center;padding:20px">
+<div class="avatar" id="avatarLetter">أ</div>
+<h2 id="profileName">أخناتون 748</h2>
+<button style="padding:8px 15px;border-radius:20px">ID: 2000084</button>
+<p>🟢 متصل الآن - Lv1 - فاضل 100 نقطة</p>
+<p>الكابل: لسه مش مرتبط 💔</p>
+<p>المتابعين 0 - بتتابع 0 - اصحابي 0</p>
+<p>محفظتي: <b id="coins">200</b> كوين 🪙</p>
+<input id="myName" placeholder="اكتب اسمك هنا..." style="width:90%;padding:12px;border-radius:20px;border:1px solid #ddd;display:block;margin:10px auto">
+<button class="btn" onclick="changeName()">غيّر اسمي</button>
+<p>وقتك: <b id="timer">0:00</b></p>
+<button class="btn" onclick="toggleMic()">🎤 دوس عشان تتكلم</button>
+<p id="micStatus">المايك مقفول</p>
+</div>
+</div>
+
+<div class="nav"><button onclick="showPage('rooms')">الغرف</button><button>الميدان</button><button>الرسائل</button><button>الالعاب</button><button onclick="showPage('profile')">صفحتي</button></div>
+<script>
+let coins=200, sec=0, micOn=false;
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function changeName(){let n=document.getElementById('myName').value;if(n){document.getElementById('profileName').innerText=n;document.getElementById('avatarLetter').innerText=n[0];alert('تمام يا '+n);}}
+setInterval(()=>{sec++;let m=Math.floor(sec/60);let s=sec%60;document.getElementById('timer').innerText=m+':'+(s<10?'0'+s:s);if(sec%30==0){coins+=10;document.getElementById('coins').innerText=coins;}},1000);
+async function toggleMic(){if(!micOn){try{await navigator.mediaDevices.getUserMedia({audio:true});micOn=true;document.getElementById('micStatus').innerText='المايك شغال 🎙️';}catch(e){alert('اسمح للمتصفح يشغل المايك');}}else{micOn=false;document.getElementById('micStatus').innerText='المايك مقفول';}}
+</script>
+</body>
+</html>
+  
